@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>다소니 추모공원</title>
@@ -39,7 +40,7 @@ textarea{font:inherit;font-size:14px;resize:none;height:64px;border:1px solid va
 #fade{position:fixed;inset:0;background:#05080d;opacity:0;pointer-events:none;transition:opacity .55s;display:flex;align-items:center;justify-content:center;font-size:15px;color:#e9d9c2;z-index:10}
 .tr{display:flex;gap:8px}.skyb{pointer-events:auto;cursor:pointer;padding:8px 14px;font-size:13px}
 @media (max-width:480px){.pill{font-size:12px;padding:6px 12px;white-space:nowrap}.top{gap:6px;flex-wrap:wrap}.tr{flex:1;justify-content:flex-end}.hint{top:calc(100px + env(safe-area-inset-top,0px))}}
-.bar button[hidden]{display:none}.ctx{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bar button[hidden]{display:none}.wbtn{position:fixed;left:0;top:0;transform:translate(-50%,-100%);display:flex;gap:6px;z-index:4;animation:pop .25s ease-out}.wbtn[hidden]{display:none}.wbtn button{box-shadow:0 4px 14px rgba(0,0,0,.25)}.ctx{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #letter{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(5,8,13,.55);z-index:9}#letter.open{display:flex}
 .paper{width:min(460px,100%);background:#fbf6ea;color:#3e3028;border-radius:14px;padding:22px 24px 18px;box-shadow:0 20px 60px rgba(0,0,0,.45);background-image:repeating-linear-gradient(transparent 0 35px,rgba(160,130,100,.25) 35px 36px);background-position:0 12px}
 .paper h2{margin:0 0 6px;font:400 34px "Nanum Pen Script",sans-serif;color:#5a3a28}
@@ -53,10 +54,11 @@ textarea{font:inherit;font-size:14px;resize:none;height:64px;border:1px solid va
 <div class="top"><span class="pill" id="title"></span><span class="tr"><button class="pill skyb" id="sndb" aria-pressed="true">소리 끄기</button><button class="pill skyb" id="skyb" hidden></button><span class="pill" id="cnt"></span></span></div>
 <div class="hint" id="hint"></div>
 <div id="pop" class="panel"><b id="pname"></b><span class="d" id="pdate"></span><span class="l" id="pline"></span>
-<div class="row"><button class="main" id="pgo">등불의 숲으로 이동하기</button><button id="pfl">헌화하기</button><button id="pdoll">인형 놓기</button></div><small id="pfc"></small></div>
+<div class="row"><button class="main" id="pgo">추모관 가기</button><button id="pfl">헌화하기</button><button id="pdoll">인형 놓기</button></div><small id="pfc"></small></div>
 <div id="book" class="panel"><h2>방명록</h2><p class="note">남긴 글은 등불이 되어 숲에 걸려요.</p><div id="list"></div><textarea id="msg" placeholder="전하고 싶은 말을 남겨 주세요"></textarea><button class="main" id="send">등불 달기</button></div>
 <div id="card" class="panel"><div id="ctext"></div><small id="cdate"></small><button id="cclose">닫기</button></div>
-<div class="bar" id="bar"><button id="back">추모공원으로</button><button class="main ctx" id="flower" hidden>헌화하기</button><button class="ctx" id="candle" hidden>촛불 켜기</button><button class="main ctx" id="letterb" hidden>편지 쓰기</button><button class="main ctx" id="browse" hidden>추억 보기</button><button class="ctx" id="addb" hidden>추억 걸기</button><button id="bk">방명록</button></div>
+<div class="bar" id="bar"><button id="back">추모공원으로</button><button class="main ctx" id="browse" hidden>추억 보기</button><button class="ctx" id="addb" hidden>추억 걸기</button><button id="bk">방명록</button></div>
+<div class="wbtn" id="wAltar" hidden><button class="main" id="flower">헌화하기</button><button id="candle">촛불 켜기</button></div><div class="wbtn" id="wMail" hidden><button class="main" id="letterb">편지 쓰기</button></div>
 <div id="letter" role="dialog" aria-modal="true" aria-labelledby="ltitle"><div class="paper"><h2 id="ltitle"></h2><textarea id="ltext" placeholder="하고 싶은 말을 편지로 남겨 주세요"></textarea><label class="from">보내는 사람 <input id="lname" type="text" placeholder="이름"></label><div class="lrow"><small id="lcount"></small><button id="lcancel">닫기</button><button class="main" id="lsend">우체통에 넣기</button></div></div></div>
 <div id="fbar"><button class="arr" id="prev" aria-label="이전 추억">‹</button><span id="navc"></span><button class="arr" id="next" aria-label="다음 추억">›</button><button id="mx">돌아가기</button></div>
 <div id="add" class="panel"><div class="hd"><h2>추억 걸기</h2><button class="x" id="aclose" aria-label="닫기">✕</button></div>
@@ -336,7 +338,7 @@ const clearM=P(0x2b3529);add(new THREE.PlaneGeometry(12.6,9.7),clearM,0,.012,-12
 const dirt=P(0x2c3326),treeMs=[];for(let z=28;z>=-7.6;z-=.5){const d=add(new THREE.CircleGeometry(1.75,20),dirt,px(z),.006,z);d.rotation.x=-Math.PI/2}
 const stoneM=P(0x5e5a52);for(let z=27.5;z>=-7.3;z-=.85){[-.62,0,.62].forEach((o,k)=>{if(k!==1&&rnd()<.15)return;const s=add(new THREE.CylinderGeometry(.34+rnd()*.12,.38+rnd()*.12,.06,7),stoneM,px(z)+o+(rnd()-.5)*.25,.03,z+(k-1)*.2+(rnd()-.5)*.2);s.rotation.y=rnd()*3})}
 const GZ=26.5,gx=px(GZ);[-2.5,2.5].forEach(x=>box(.3,4.2,.3,0x5a2f24,gx+x,2.1,GZ));box(6,.32,.36,0x5a2f24,gx,4.05,GZ);box(5.4,.2,.26,0x5a2f24,gx,3.45,GZ);
-plane(1.9,.44,tex(360,84,(g,w,h)=>{g.fillStyle='#2a1d17';g.fillRect(0,0,w,h);g.fillStyle='#f4d9a6';g.font='bold 40px '+F;g.textAlign='center';g.fillText('등불의 숲',w/2,56)}),gx,3.75,GZ+.18);
+plane(1.9,.44,tex(360,84,(g,w,h)=>{g.fillStyle='#2a1d17';g.fillRect(0,0,w,h);g.fillStyle='#f4d9a6';g.font='bold 40px '+F;g.textAlign='center';g.fillText('추모관',w/2,56)}),gx,3.75,GZ+.18);
 function stoneLantern(x,z,light){box(.5,.2,.5,0x4d4b46,x,.1,z);box(.22,.8,.22,0x4d4b46,x,.6,z);add(new THREE.BoxGeometry(.42,.38,.42),B(0xffcf8a),x,1.2,z);
 const r=add(new THREE.ConeGeometry(.42,.32,4),L(0x3e3d3a),x,1.55,z);r.rotation.y=Math.PI/4;const g=glow(0xffb066,1.8,.55);g.position.set(x,1.2,z);sc.add(g);
 if(light){const pl=new THREE.PointLight(0xffa860,1,8,2);pl.position.set(x,1.3,z);sc.add(pl)}}
@@ -551,7 +553,7 @@ return{kind:'forest',scene:sc,ground,hits,frames,pois,spawn:[px(20.2),20.2],look
 applyDim(k){sc.fog.density=fogBase+.12*k;sc.fog.color.copy(fogC).lerp(DIM,k*.8);dome.material.color.setScalar(1-.7*k);sunG.material.opacity=.5*(1-k)},
 setFrame(i,m){const fr=frames[i];fr.m=m;drawFrame(fr)},
 addLantern(e,from){makeLantern(entries(p).length-1,e,from)},addFlower(){addFlower(rec(p).fl)},
-nearAltar(v){return Math.hypot(v.x,v.z-(PZ+2))<6.5},nearMail(v){return Math.hypot(v.x-MB.x,v.z-MB.z)<3.5},nearPhotos(v){return v.z>-2.5&&v.z<23&&Math.abs(v.x-px(v.z))<6.5},
+anchors:{altar:new THREE.Vector3(0,1.9,HZ),mail:new THREE.Vector3(MB.x,2.35,MB.z)},nearAltar(v){return Math.hypot(v.x,v.z-(PZ+2))<6.5},nearMail(v){return Math.hypot(v.x-MB.x,v.z-MB.z)<4.5},nearPhotos(v){return v.z>-2.5&&v.z<23&&Math.abs(v.x-px(v.z))<6.5},
 postLetter(from){const g=new THREE.Group(),e=new THREE.Mesh(new THREE.PlaneGeometry(.3,.2),new THREE.MeshLambertMaterial({color:0xfbf6ea,side:THREE.DoubleSide})),sl=new THREE.Mesh(new THREE.CircleGeometry(.03,12),B(0xc0392b));sl.position.z=.002;g.add(e,sl);g.position.copy(from);sc.add(g);envs.push({g,from:from.clone(),k:0})},
 toggleCandle(){lit=!lit;candles.forEach(([f,g])=>f.visible=g.visible=lit);return lit},
 clamp(t){if(Math.abs(t.x)<3.9&&t.z<-9.4&&t.z>-16)t.z=-9.3;if(t.z<-7.6&&t.z>-18&&Math.abs(t.x)>6&&Math.abs(t.x)<6.7)t.x=Math.sign(t.x)*(Math.abs(t.x)<6.35?5.9:6.8);const o=new THREE.Vector3(0,0,-2),d=t.clone().sub(o);if(d.length()>30)t.copy(o.add(d.setLength(30)))},
@@ -615,7 +617,7 @@ const blob=new THREE.Mesh(new THREE.CircleGeometry(.36,20),new THREE.MeshBasicMa
 let park=buildPark();const camC=new THREE.Vector3(),lookC=new THREE.Vector3();let snap=true,camRate=14,cur=park,forest=null,fp=null,hov=null,pin=false,overPop=false,hideT=0;
 let yaw=0,pitch=.34,dist=11,down=null;const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),tmp=new THREE.Vector3();
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2200)}
-function count(){if(cur===park){$('cnt').textContent='함께 '+(crowd.list.length+1)+'명 · '+park.graves.length+'분을 기억하는 곳'}else{$('cnt').textContent='함께 '+(crowd.list.length+1)+'명 · 추억 '+(forest?filled().length:0)+' · 등불 '+entries(fp).length+' · 꽃 '+rec(fp).fl+' · 편지 '+((rec(fp).letters||[]).length)}}
+function count(){if(cur===park){$('cnt').textContent='함께 '+(crowd.list.length+1)+'명 · '+park.graves.length+'분을 기억하는 곳'}else{$('cnt').textContent='추억 '+(forest?filled().length:0)+' · 등불 '+entries(fp).length+' · 꽃 '+rec(fp).fl+' · 편지 '+((rec(fp).letters||[]).length)}}
 function place(x,z){me.position.set(x,0,z);target.copy(me.position);snap=true}
 function enterPark(p){$('skyb').hidden=false;skyLabel&&setTimeout(skyLabel);crowd.clear();cur=park;park.scene.add(me);if(forest){disposeScene(forest.scene);forest=null}
 const pp=park.graves.map(g=>({x:g.x,z:g.z+1.2,face:Math.PI,act:'bow',r:.3})).concat([{x:0,z:20,r:1.2},{x:0,z:8,r:1},{x:0,z:-6,r:1},{x:0,z:-20,r:1},{x:-3.2,z:19.2,face:Math.PI/2,r:.2},{x:3.2,z:-1.1,face:-Math.PI/2,r:.2},{x:12,z:park.walks[0],r:2},{x:-14,z:park.walks[1],r:2},{x:8,z:park.aisles[5],r:.5},{x:-10,z:park.aisles[8],r:.5}]);crowd.spawn(park.scene,pp,18,parkRoute);fp=null;hl.visible=hg.visible=hp.visible=lstr.visible=false;
@@ -624,8 +626,8 @@ $('title').innerHTML='<span class="brand">다소니</span>추모공원';$('hint'
 $('bar').classList.remove('on');endFocus();$('book').classList.remove('open');$('card').classList.remove('open');count()}
 function skyLabel(){$('skyb').textContent='하늘: '+SKY_NAMES[SKY_MODE]}
 $('skyb').onclick=()=>{const o=['dawn','day','dusk','night'];SKY_MODE=o[(o.indexOf(SKY_MODE)+1)%4];if(cur===forest&&forest)forest.setSky(SKY_MODE);else{const pos=me.position.clone(),y0=yaw,p0=pitch,d0=dist;disposeScene(park.scene);park=buildPark();enterPark();place(pos.x,pos.z);yaw=y0;pitch=p0;dist=d0}skyLabel()};
-function enterForest(p){hidePop();endFocus();ctxKey='';closeLetter();fp=p;forest=buildForest(p);crowd.spawn(forest.scene,forest.pois,20,forestRoute);skyLabel();$('skyb').hidden=false;cur=forest;forest.scene.add(me);place(...forest.spawn);yaw=0;pitch=.08;dist=5;hl.visible=hg.visible=hp.visible=lstr.visible=true;
-const t=document.createElement('span');t.innerHTML='<span class="brand">다소니</span>';t.append('故 '+p.name+' 님의 등불의 숲');$('title').replaceChildren(t);
+function enterForest(p){hidePop();endFocus();ctxKey='';closeLetter();fp=p;forest=buildForest(p);crowd.clear();skyLabel();$('skyb').hidden=false;cur=forest;forest.scene.add(me);place(...forest.spawn);yaw=0;pitch=.08;dist=5;hl.visible=hg.visible=hp.visible=lstr.visible=true;
+const t=document.createElement('span');t.innerHTML='<span class="brand">다소니</span>';t.append('故 '+p.name+' 님의 추모관');$('title').replaceChildren(t);
 $('hint').textContent='방향키나 바닥 클릭으로 걷기 · 매달린 사진과 등불을 눌러 보세요';$('bar').classList.add('on');$('candle').textContent='촛불 켜기';drawList();count()}
 function go(text,fn){$('fadeT').textContent=text;const f=$('fade');f.style.opacity=1;f.style.pointerEvents='auto';setTimeout(()=>{Promise.resolve(fn()).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.opacity=0;f.style.pointerEvents='none'})))},600)}
 
@@ -636,7 +638,7 @@ function flCount(gr){const r0=DB[gr.p.id]||{},n=r0.fl||0,m=r0.dolls||0;$('pfc').
 function hidePop(){hov=null;pin=false;$('pop').classList.remove('open')}
 function schedHide(){clearTimeout(hideT);hideT=setTimeout(()=>{if(!overPop&&!pin)hidePop()},280)}
 $('pop').addEventListener('pointerenter',()=>{overPop=true;clearTimeout(hideT)});$('pop').addEventListener('pointerleave',()=>{overPop=false;schedHide()});
-$('pgo').onclick=()=>{const p=hov.p;overPop=false;hidePop();go('故 '+p.name+' 님의 등불의 숲으로 들어가는 중',()=>fontReady.then(()=>enterForest(p)))};
+$('pgo').onclick=()=>{const p=hov.p;overPop=false;hidePop();go('故 '+p.name+' 님의 추모관으로 가는 중',()=>fontReady.then(()=>enterForest(p)))};
 $('pfl').onclick=()=>{const gr=hov;rec(gr.p).fl++;persist();park.setFlowers(gr);flCount(gr);target.set(gr.x,0,gr.z+1.5);toast('故 '+gr.p.name+' 님께 꽃을 놓았어요')};
 $('pdoll').onclick=()=>{const gr=hov,r0=rec(gr.p);r0.dolls=(r0.dolls||0)+1;persist();park.setFlowers(gr);flCount(gr);target.set(gr.x,0,gr.z+1.5);toast('故 '+gr.p.name+' 님께 인형을 놓았어요')};
 
@@ -651,8 +653,11 @@ $('lsend').onclick=()=>{const t=$('ltext').value.trim();if(!t){toast('편지 내
 $('ltext').value='';closeLetter();forest.postLetter(me.position.clone().add(new THREE.Vector3(0,1.3,0)));count();toast(ok?'편지를 우체통에 넣었어요. '+fp.name.slice(1)+'에게 잘 전해질 거예요':'넣었지만 이 브라우저에 저장하지 못했어요')};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('letter').classList.contains('open'))closeLetter()});
 /* 가까이 갔을 때만 나오는 버튼 */
-let ctxKey='';function ctxUpdate(){if(cur!==forest||!forest)return;const v=me.position,a=forest.nearAltar(v),m=forest.nearMail(v),ph=forest.nearPhotos(v),k=[a,a||m,ph].join();if(k===ctxKey)return;ctxKey=k;
-$('flower').hidden=$('candle').hidden=!a;$('letterb').hidden=!(a||m);$('browse').hidden=$('addb').hidden=!ph}
+let ctxKey='';const wp=new THREE.Vector3();
+function pinBtn(el,on,anc){if(!on){el.hidden=true;return}wp.copy(anc).project(C);if(wp.z>1||Math.abs(wp.x)>1.1||Math.abs(wp.y)>1.1){el.hidden=true;return}el.hidden=false;el.style.left=Math.max(90,Math.min(innerWidth-90,(wp.x*.5+.5)*innerWidth))+'px';el.style.top=Math.max(130,(-wp.y*.5+.5)*innerHeight-8)+'px'}
+function ctxUpdate(){if(cur!==forest||!forest){$('wAltar').hidden=$('wMail').hidden=true;return}const v=me.position,busy=!!focus||$('letter').classList.contains('open');
+pinBtn($('wAltar'),!busy&&forest.nearAltar(v),forest.anchors.altar);pinBtn($('wMail'),!busy&&forest.nearMail(v),forest.anchors.mail);
+const ph=forest.nearPhotos(v),k=String(ph);if(k===ctxKey)return;ctxKey=k;$('browse').hidden=$('addb').hidden=!ph}
 $('candle').onclick=()=>{const on=forest.toggleCandle();$('candle').textContent=on?'촛불 끄기':'촛불 켜기';toast(on?'촛불을 켰어요':'촛불을 껐어요')};
 function drawList(){$('list').innerHTML='';entries(fp).slice().reverse().forEach(b=>{const p=document.createElement('p');p.textContent=b.t;p.appendChild(document.createElement('br'));const s=document.createElement('small');s.textContent=b.d;p.appendChild(s);$('list').appendChild(p)})}
 $('bk').onclick=()=>{$('book').classList.toggle('open');$('card').classList.remove('open')};
@@ -793,3 +798,5 @@ camC.lerp(focus?focus.cam:camF,ca);lookC.lerp(focus?focus.look:lookF,ca);C.near+
 if(hov&&cur===park){tmp.set(hov.x,1.2,hov.z);tmp.project(C);const pop=$('pop');if(tmp.z>1)pop.style.visibility='hidden';else{pop.style.visibility='';pop.style.left=Math.max(130,Math.min(innerWidth-130,(tmp.x*.5+.5)*innerWidth))+'px';pop.style.top=Math.max(190,(-tmp.y*.5+.5)*innerHeight)+'px'}}
 ctxUpdate();R.render(cur.scene,C);requestAnimationFrame(loop)})();
 </script></body></html>
+
+</body></html>
